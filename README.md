@@ -116,6 +116,7 @@ This is when I started testing my initial idea for the barrel to use a gel blast
 
 Due to not having enough time to find a solution and do more extensive testing on various circuit configurations. I decided to make the Barrel have vertical movements so it would function similar to the Turret servo but with a different range of movement. This is where I ran into another issue. The issue was that P5.7 was not functioning to move the servo and it wasn't an issue of the packet not being able to read the button presses. I then changed the pin so I used P6.6 and that was functioning for a bit, however for some uknown reason it stoped functioning. The final result only had the Tank move foward, backwards, left, right, and the Turret move counterclockwise and clockwise and that was it for the movements.
 I did not only test the software and hardware connections. I also designed the casing so it can look like a Tank. That required various iterations because I had to print several parts and test if they fit and allow for the requried movements. 
+
 The first Image shows the bottom part with the HS-485HB Servo 1 to distinguish between the printed parts in red and hardware yellow.
 <img width="705" height="475" alt="Tank_Base_Assembly" src="https://github.com/user-attachments/assets/7c034071-1b0c-405d-9c84-14ef082e515b" />
 The second Image shows the Turret and Barrel. The SG90 Servo 2 is shown in yellow and if I didn't run into issues it would have moved the Barrel.
