@@ -13,13 +13,12 @@ The goal of the project was to create a robotic Tank that uses the knowlege gain
 The original plan was to have the barrel configured to use a gel blaster to fire on command using an NMOS taransistor switch. Before buying anything I tested the switch. I found out that it could not deliver enough current, so the firing mechanism was replaced with the second servo that controls the barrel's vertical movements.
 
 ![alt text](Printed_Tank_Assembled.jpeg)
-
 ![alt text](Tank.png)
 
 ## Block Diagram
 The design functions by sending commands through the Bluefruit Connect app to the BLE Module which handles wireless communication that transmits and receives data. The BLE module is connected over UART to the MSP432 Microcontroller. The MSP432 decodes the contoller packet and depending on which button was pressed, it either tells the Motors or Servos to move. PWM is used to determine how fast the Motors should move and for the Servos it determines the angle the Servos should move to.
 
-![alt text](Block_Diagram-1.png)
+![alt text](Block_Diagram.png)
 
 ## Components
 <b>Description</b> | <b>Quantity</b> | <b>Manufacture</b>
@@ -114,8 +113,8 @@ Adafruit BLE (GND) | GND
 When testing making sure the BLE connection functions was important because it would need to reliably read the contoller packets especially if it was going to read the different button presses. The first test was making sure the it reads all the button presses and releases so I made sure all the buttons displayed in the serial terminal correctly and they did. After checking that it was able to identify all the button presses, I moved on to check if the motors functioned to move the tank. I then tested Buttons 1 and 2 for the Turret servo to turn the Turret counterclockwise and clockwise and that functioned properly and to have 6 different positions I set the PWM to move by 883 and the servo's limits was 1700 to 7000.
 This is when I started testing my initial idea for the barrel to use a gel blaster and use a pin to provide a logic high/low to turn the switch ON/OFF. For the CD4007UB I used Pin 3 as the Gate, Pin 4 as the Source, Pin 5 as the Drain, Pin 9 to GND, and Pin 14 to VDD. I used an LED to test the circuit it functioned, however not to well because the LED was dim. So it was not getting enought current, and this will be an issue because a gel blaster will need a lot more current to be passing through the source and drain if it was to complete the circit for the firing mechanism. 
 ![alt text](CD4007UB.png)
-![alt text](NMOS_Switch_LED.jpeg)
 ![alt text](NMOS_Switch.png)
+![alt text](NMOS_Switch_LED.jpeg)
 Due to not having enough time to find a solution and do more extensive testing on various circuit configurations. I decided to make the Barrel have vertical movements so it would function similar to the Turret servo but with a different range of movement. This is where I ran into another issue. The issue was that P5.7 was not functioning to move the servo and it wasn't an issue of the packet not being able to read the button presses. I then changed the pin so I used P6.6 and that was functioning for a bit, however for some uknown reason it stoped functioning. The final result only had the Tank move foward, backwards, left, right, and the Turret move counterclockwise and clockwise and that was it for the movements.
 I did not only test the software and hardware connections. I also designed the casing so it can look like a Tank. That required various iterations because I had to print several parts and test if they fit and allow for the requried movements. 
 The first Image shows the bottom part with the HS-485HB Servo 1 to distinguish between the printed parts in red and hardware yellow.
