@@ -29,7 +29,7 @@
 #define SERVO2_INITIAL_POSITION 1700
 
 // PWM increment per update
-#define SERVO2_STEP 833
+#define SERVO2_STEP 300
 
 // Servo Position tracking variable
 static uint16_t servo1_position = SERVO1_INITIAL_POSITION;
@@ -44,7 +44,7 @@ static int16_t servo2_direction = 0;
  */
 void Servo_Init()
 {
-    // Initialize Timer A2 PWM on P5.6
+    // Initialize Timer A2 PWM on P5.6 & P5.7
     Timer_A2_PWM_Init(TIMER_A2_PERIOD_CONSTANT, SERVO1_INITIAL_POSITION, SERVO2_INITIAL_POSITION);
 
     // Initialize servo position
@@ -140,33 +140,23 @@ void Servo_SetDirection(int16_t direction)
  */
 void Servo_Update()
 {
-//    if (servo1_direction != 0)
-//    {
-//        Servo_Move(servo1_direction);
-//    }
-//
-//    if (servo2_direction != 0)
-//    {
-//        Servo_Move(servo2_direction);
-//    }
-
-    if (servo1_direction == 1)
-    {
-        Servo_Move(1);
-    }
-
-    else if (servo1_direction == -1)
+    if (servo1_direction == -1)
     {
         Servo_Move(-1);
     }
 
-    else if (servo2_direction == 2)
+    else if (servo1_direction == 1)
     {
-        Servo_Move(2);
+        Servo_Move(1);
     }
 
     else if (servo2_direction == -2)
     {
         Servo_Move(-2);
+    }
+
+    else if (servo2_direction == 2)
+    {
+        Servo_Move(2);
     }
 }

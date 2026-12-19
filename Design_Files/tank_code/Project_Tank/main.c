@@ -61,7 +61,6 @@ void Decode_Controller_Packet(char BLE_UART_Buffer[])
     // Decode the button state
     char button = BLE_UART_Buffer[2];
     char state = BLE_UART_Buffer[3];
-    char value = BLE_UART_Buffer[4];
 
     // Check whether the button is pressed
     if (state == '1')
